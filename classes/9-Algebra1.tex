@@ -1,0 +1,385 @@
+\input{algebra.tex}
+
+\title[Algebra 1.]{Dimenzió fogalma}
+\subtitle{Steinitz-lemma és közvetlen következményei}
+\date[9. hét]{2026. november 15-én}
+\renewcommand{\emph}[1]{\alert{\textit{#1}}}
+\begin{document}
+\openingframes{Tartalom}
+
+\section{A Steinitz-lemma}\index{Steinitz-lemma}
+\frame{
+Független- és generátorrendszerek elemszáma közti kapcsolat vezet a bázis és a dimenzió fogalmához.
+Az derül ki, hogy a lineárisan független, generátorrendszerek elemszáma egy az adott vektortérre jellemző szám,
+azaz bármely lineárisan független, generátorrendszernek ugyanannyi eleme van.
+
+A félév legfajsúlyosabb állítása következik, az egyszerű bizonyítása ellenére.
+A pontos megfogalmazás előtt emlékezzünk a generátorrendszer cseréjére vonatkozó lemmára.
+}
+\frame{\frametitle{Steinitz-lemma}
+\begin{lemma}\index{Steinitz-lemma}
+	Legyenek $n$ és $m$ nem negatív egészek.
+	Tegyük fel, hogy az $\left\{ y_1,\ldots,y_n \right\}$ egy lineárisan független rendszer,
+	és az
+	$\left\{ x_1,\ldots,x_m \right\}$ egy generátorrendszer.
+	Ekkor $n\leq m$.
+	\label{le:Steinitz}
+\end{lemma}
+}
+%\begin{proof}
+%	Legyen $k$ a legnagyobb a $\left\{ 0,\ldots,n \right\}$ egészek közül, amelyre
+%	\begin{enumerate}
+%		\item $k\leq m$, és
+%		\item az $x_1,\ldots,x_m$ vektorok alkalmas átindexelésével az
+%		      \[
+%			      \left\{ y_1,\ldots,y_k,x_{k+1},\ldots,x_m \right\}\tag{\dag}
+%		      \]
+%		      vektorrendszer is generátorrendszer.
+%	\end{enumerate}
+%	Ilyen $k$ biztosan van, hiszen $k=0$ triviálisan jó.
+%	Összesen azt kell meggondolnunk, hogy $k=n$.
+%	Ha $k<n$ lenne,
+%	\begin{itemize}
+%		\item
+%		      akkor létezne $y_{k+1}$ vektor.
+%		      No de, ez az $y_{k+1}$ nem szerepel az $\left\{ y_1,\ldots,y_k \right\}$ lineáris burkában,
+%		      ami (\dag) generátorrendszer volta miatt csak úgy lehetséges,
+%		      hogy $k\neq m$, azaz $k<m$, ergo $k+1\leq m$.
+%		\item
+%		      \Aref{le:gencsere}. lemma szerint a (\dag) vektorrendszerben az $y_{k+1}$ vektor
+%		      avval az $x$-el
+%		      --- a generátorrendszer tulajdonság megtartásával is ---
+%		      kicserélhető,
+%		      amely $x$ szerepel az $y_{k+1}$ vektornak a (\dag)-beli
+%		      vektorokkal képzett lineáris kombinációjában.
+%	\end{itemize}
+%	Ez ellentmondás, hiszen $k$ a legnagyobb olyan szám,
+%	amelyre a bizonyítás elején szereplő 1. és 2. feltételek egyszerre állnak fenn.
+%\end{proof}
+\frame{
+Az állításnál picit többet igazoltunk. 
+A célunk az volt, hogy lássuk egy független rendszer elemszáma nem haladja meg egy generátorrendszer elemszámát, de ezen felül még azt is megmutattuk,
+hogy a független rendszer elemei egyenként be-becserélhetőek a generátorrendszer 
+egy-egy alkalmas elemének elhagyásával a generátorrendszer elemi közé olyan módon, 
+hogy a csere után kapott rendszer is generátorrendszer maradjon.
+Ezt szokás kicserélési tételnek is nevezni.\index{Kicserélési tétel}
+\begin{proposition}[Kicserélési tétel]\label{pr:kicserelesi}
+	Tegyük fel, hogy az $\left\{ y_1,\ldots,y_n \right\}$ egy lineárisan független rendszer,
+	és az
+	$\left\{ x_1,\ldots,x_m \right\}$ egy generátorrendszer.
+    Tudjuk, hogy a Steinitz-lemma szerint $n\leq m$, és
+    az $x_1,\ldots,x_m$ vektorok alkalmas átindexelésével elérhető, hogy az
+    \(
+        \left\{ y_1,\ldots,y_n,x_{n+1},\ldots,x_m \right\}
+    \)
+    vektorrendszer is egy $m$ elemet tartalmazó generátorrendszer legyen.
+\end{proposition}
+}
+
+\frame{
+\begin{definition}[mátrix feszítőrangja]\index{feszítőrang}
+	Legyen $A\in\mathbb{F}^{n\times m}$ egy tetszőleges nem zérus mátrix.
+    Azt mondjuk, hogy \emph{feszítőrangja} $r$, ha $r$ a legkisebb olyan pozitív egész, amelyre $A$ előáll
+    \metroset{block=fill}
+    \begin{block}{}
+	\[
+		A=BC
+	\]
+    \end{block}
+\metroset{block=transparent}
+alakban, ahol $B\in\mathbb{F}^{n\times r}$ és $C\in\mathbb{F}^{r\times m}$.
+\end{definition}
+Világos, hogy tetszőleges nemzérus négyzetes mátrixra ez jól definiált és $1\leq r \leq \min\{n,m\}$.
+
+\metroset{block=fill}
+\begin{proposition}[rangtétel]
+	Minden nemzérus mátrixban
+	a maximális lineárisan független oszloprendszerek
+	és a max\-i\-má\-lis lineárisan független sorrendszerek azonos elemszámúak,
+	és ez a szám azonos a mátrix feszítőrangjával.
+    \label{pr:rang}
+\end{proposition}
+\metroset{block=transparent}
+}
+%\begin{proof}
+%	Jelölje $r$ az $A\in\mathbb{F}^{n\times m}$ mátrix feszítőrangját.
+%	Legyen $r_c$ a mátrix egyik rögzített maximális lineárisan független oszloprendszerének elemszáma.
+%	\begin{itemize}
+%		\item
+%		      Ezen oszlopokat egy $B\in\mathbb{F}^{n\times r_c}$ mátrixba téve
+%		      -- a maximalitás miatt -- létezik olyan $C\in\mathbb{F}^{r_c\times m}$ mátrix,
+%		      amelyre $A=BC$, azaz $r\leq r_c$.
+%		\item
+%		      Most tekintsünk egy tetszőleges olyan
+%		      \(
+%		      A=BC
+%		      \)
+%		      felbontást,
+%		      ahol $B\in\mathbb{F}^{n\times r}$ és $C\in\mathbb{F}^{r\times m}$.
+%		      Jelölje $W$ a $B$ mátrix oszlopai lineáris burkát.
+%		      Az $A$ mátrix fent rögzített maximális lineárisan független oszloprendszere egy lineárisan független rendszer a
+%		      $W$ vektortérben,
+%		      és $B$ oszlopai pedig egy generátorrendszer ugyanebben a vektortérben,
+%		      így a Steinitz-lemma\index{Steinitz-lemma}  szerint $r_c\leq r$.
+%	\end{itemize}
+%	Evvel megmutattuk, hogy bármely két maximális lineárisan független oszloprendszer azonos elemszámú, és számuk megegyezik a mátrix feszítőrangjával.
+%
+%
+%	Legyen $r_w$ az $A$ mátrix egyik rögzített maximális lineárisan független sorrendszerének elemszáma.
+%	\begin{itemize}
+%		\item
+%		      Ezen sorokat egy $C\in\mathbb{F}^{r_w\times m}$ mátrixba téve
+%		      -- a maximalitás miatt -- létezik olyan $B\in\mathbb{F}^{n\times r_w}$ mátrix,
+%		      amelyre $A=BC$, azaz $r\leq r_w$.
+%		\item
+%		      Most tekintsünk egy tetszőleges olyan
+%		      \(
+%		      A=BC
+%		      \)
+%		      felbontást,
+%		      ahol $B\in\mathbb{F}^{n\times r}$ és $C\in\mathbb{F}^{r\times m}$.
+%		      Jelölje most $V$ a $C$ mátrix sorai lineáris burkát.
+%		      Az $A$ mátrix fent rögzített maximális lineárisan független sorrendszere egy lineárisan független rendszer e
+%		      $V$ vektortérben,
+%		      és $C$ sorai pedig egy generátorrendszert alkotnak ugyanebben a $V$ vektortérben,
+%		      így a Steinitz-lemma szerint $r_w\leq r$.
+%	\end{itemize}
+%	Evvel azt is megmutattuk,
+%	hogy bármely két maximális lineárisan független sorrendszer azonos elemszámú,
+%	és számuk megegyezik a mátrix feszítőrangjával.
+%\end{proof}
+\section{Dimenzió}
+\metroset{block=fill}
+\frame{
+\begin{corollary}
+	Egy vektortérben bármely két véges, lineárisan független, generátorrendszer elemszáma azonos.
+	Konkrétabban, ha
+	\(
+		\left\{ x_1,\ldots,x_m \right\} \text{ és } \left\{ y_1,\ldots,y_n \right\}
+	\)
+	lineárisan független generátorrendszerek, akkor $n=m$.
+	\label{co:baziselemszam}
+\end{corollary}
+\begin{definition}[végesen generált vektortér]\index{végesen generált vektortér}
+	Egy vektorteret \emph{végesen generáltnak} nevezünk,
+	ha létezik véges elemszámú generátorrendszere.
+\end{definition}
+\metroset{block=transparent}
+%}
+%\frame{
+Teljesen világos, hogy ha van egy vektortérben véges generátorrendszer,
+akkor van minimális generátorrendszer is, azaz van a térben lineárisan független generátorrendszer.
+Ezt rögzítjük a következőekben.
+\begin{proposition}
+	Minden végesen generált vektortérnek van olyan vektorrendszere,
+	amely egyszerre lineárisan független és generátorrendszer.
+	\label{pr:bazisletezik}
+\end{proposition}
+}
+%\begin{proof}
+%	Tekintsünk egy véges generátorrendszert.
+%    Világos, hogy ennek van minimális generátorrendszere,
+%    hiszen ha egyik eleme sem hagyható el, úgy hogy generátorrendszer maradjon, akkor minimális
+%    generátorrendszerrel állunk szemben. 
+%    Véges sok elemből indulunk ki, 
+%    így véges sok elem esetleges eldobása után egy minimális generátorrendszert kapunk.
+%
+%    Láttuk korábban (\ref{pr:maxmin}. állítás), hogy egy generátorrendszer minimalitása éppen a rendszer lineárisan függetlenségét jelenti.
+%\end{proof}
+\frame{
+A lineárisan független generátorrendszerek olyan sűrűn fordulnak elő a tárgyalásban,
+hogy célszerű külön nevet adni nekik.
+\begin{definition}[bázis]\index{baa@bázis}
+	Egy vektorrendszert \emph{bázisnak} nevezünk, ha ez egyszerre lineárisan független és generátorrendszer.
+\end{definition}
+Ezek szerint végesen generált vektortérnek van bázisa,
+és bármely két bázis azonos elemszámú.
+Ezek szerint a bázis elemszáma egy az adott vektortérre jellemző szám.
+\begin{definition}
+	Egy végesen generált vektortérről azt mondjuk, hogy $n$ dimenziós, vagy $n$ a dimenzió száma,
+	ha a vektortérben van $n$ elemű bázis.
+\end{definition}
+A tényt, hogy a $V$ vektortér $n$ dimenziós $\dim\left( V \right)=n$ módon jelöljük.
+}
+\frame{
+Fontos látni, hogy éppen azt gondoltuk meg, hogy \emph{minden végesen generált vektortérben van bázis},
+és \emph{bármely két bázis pontosan annyi vektorból áll mint a tér dimenziója.}
+A végesen generált vektortereket sokszor szinonimaként \emph{véges dimenziósnak} is mondjuk.\index{véges dimenziós}
+
+A következő állítás az eddigiek összefoglalása:
+\begin{proposition}
+	Tekintsünk egy $m$-dimenziós vektorteret, és abban egy $m$-elemű
+	$\left\{ x_1,\ldots,x_m \right\}$
+	vektorrendszert.
+	E vektorrendszerre tett alábbi feltevések ekvivalensek.
+	\begin{enumerate}
+		\item Lineárisan független;
+		\item Maximális lineárisan független rendszer;
+		\item Generátorrendszer;
+		\item Minimális generátorrendszer;
+		\item Bázis.\qedhere
+	\end{enumerate}
+\end{proposition}
+}
+%\begin{proof}
+%	Az első négy feltétel ekvivalenciájával kezdünk.
+%	\begin{itemize}
+%		\item[1.\Rightarrow 2.]
+%		      Mivel a tér $m$-dimenziós, ezért van $m$-elemű generátorrendszere,
+%		      így a Steinitz-lemma szerint nincs $m$-nél több elemet tartalmazó lineárisan független
+%		      rendszere, ergo bármely $m$ elemet tartalmazó lineárisan független rendszer maximális is.
+%		\item[2.\Rightarrow 3.]
+%		      Láttuk korábban.
+%		\item[3.\Rightarrow 4.]
+%		      Mivel a tér $m$-dimenziós, ezért van $m$-elemű lineárisan független rendszere,
+%		      így a Steinitz-lemma szerint nincs $m$-nél kevesebb elemet tartalmazó generátorrendszere,
+%		      ergo bármely $m$ elemet tartalmazó generátorrendszer rendszer minimális is.
+%		\item[4.\Rightarrow 1.]
+%		      Láttuk korábban.
+%	\end{itemize}
+%
+%	Az első négy feltétel tehát ugyanazt jelenti.
+%	Így ha 1.-et feltesszük, akkor 3. is fennáll, ami azt jelenti, hogy 1. feltétel és 5. feltétel is ekvivalensek.
+%\end{proof}\index{Steinitz-lemma}
+
+\frame{
+\begin{proposition}
+	Egy végesen generált $V$ vektortér minden $M\subseteq V$ altere is végesen generált.
+    Ekkor $\dim(M)\leq \dim(V)$ és egyenlőség csak $V=M$ esetben lehetséges.
+\end{proposition}
+%\begin{proof}
+%	Mivel $V$-ben nincs tetszőleges nagy lineárisan független rendszer,
+%	ezért $M$-ben van véges elemszámú maximális lineárisan független rendszer.
+%	Erről tudjuk, hogy egyben generátorrendszer is.
+%
+%	Van tehát $V$-ben is $M$-ben is bázis.
+%	Mivel az $M$-beli bázis egyben lineárisan független rendszer,
+%	ezért a Steinitz-lemma\index{Steinitz-lemma} szerint 
+%    elemszáma nem nagyobb mint a rögzített bázis mint generátorrendszer elemszáma,
+%    azaz $\dim(M)\leq \dim(V).$
+%
+%    Ha $\dim(M)=\dim(V)=n$, akkor $M$ az altér egy $\left\{ x_1,\ldots,x_n \right\}$ bázisa olyan lineárisan független rendszer $V$-ben, 
+%    amelynek annyi eleme van, mint a $V$ dimenziója.
+%    Így ez egy $V$-beli generátorrendszer is, ezért 
+%    $M=\lin\left( \left\{ x_1,\ldots,x_n \right\}\right)=V. $
+%\end{proof}
+} 
+\section{Újra a rangtétel}
+\frame{
+\begin{definition}[mátrix rangja]\index{rang}
+    Egy mátrix \emph{rangja} az oszlopai által generált vektortér dimenziója.
+\end{definition}
+A rangtétel azt állítja, hogy a rang, azaz az oszlopvektortér dimenziószáma, és a sorvektortér dimenziószáma azonosak.
+
+\begin{proposition}
+    Tetszőleges mátrixra az oszlopvektortér és a sorvektortér azonos dimenziós alterek.
+\end{proposition}
+}
+\frame{
+Persze ebből az alakból is látszik, hogy az oszlopok közül bárhogyan is választok ki egy maximális lineárisan független rendszert e vektorrendszerek elemszáma azonos lesz.
+Más szavakkal: A Gauss\,--\,Jordan-elimináció során, akárhogyan is választok pivot elemeket,
+az utolsó táblázatban a nem csupa zérus sorok száma mindig azonos, mégpedig egyenlő a sorvektortér dimenziójának számával, azaz a mátrix rangjával.
+}    
+\frame{
+Ha $A\in\mathbb{F}^{n\times m}$ mátrix, amelynek feszítőrangja $r$,
+akkor $A$ bármelyik maximális lineárisan független oszloprendszerének $r$ az elemszáma.
+Ezeket az oszlopokat egy $B\in\mathbb{F}^{n\times r}$ mátrixba rendezve az $A$ oszlopvektortének
+egy generátorrendszerét kapjuk,
+így létezik $C\in\mathbb{F}^{r\times m}$ mátrix, amelyre $A=BC$ teljesül.
+Mivel két mátrix szorzata diádok összegeként is felírható, \index{diad@diád}
+úgy azt kaptuk, hogy egy $r$ feszítőrangú mátrix felírható mint $r$ darab diád,
+tehát $1$ rangú mátrix, összegeként.
+Itt a diádokat alkotó oszlop rendszer és sorrendszer is lineárisan független.
+A következő gondolat szerint több is igaz.
+}
+\frame{
+\begin{proposition}
+	Tegyük fel, hogy az $A\in\mathbb{F}^{n\times m}$ nem zérus mátrix, 
+    amelynek feszítőrangja $r$ előáll
+	\[
+		A=\sum_{j=1}^rb_j\cdot c_j
+	\]
+	$r$ darab diád összegének alakjában,
+    ahol $b_j\in\mathbb{F}^{n\times 1}$ oszlopvektorok és $c_j\in\mathbb{F}^{1\times m}$ sorvektorok.
+	Ekkor a diádok oszlopaiból illetve soraiból alkotott
+	\[
+		\left\{ b_j:j=1,\ldots,r \right\} \text{ és }
+		\left\{ c_j:j=1,\ldots,r \right\}
+	\]
+	rendszerek lineárisan független rendszereket alkotnak.
+\end{proposition}
+}
+
+\section{Bázis}
+\frame{
+A Steinitz-lemma kulcs szerepet játszott dimenzió fogalmának megértésében,
+hiszen a bázis elemszáma nem lehetne a tér dimenziója, anélkül hogy tudnánk a tényt:
+bármely két bázis azonos elemszámú!
+Márpedig egy vektortérben nagyon sok bázis van.
+A Steinitz-lemma 2. pontja segít ennek megértéséhez.
+
+\begin{proposition}
+	Egy végesen generált vektortér bármely lineárisan független rendszere kiegészíthető bázissá.
+	\label{pr:lfgtenbazissa}
+\end{proposition}
+%\begin{proof}
+%	Tegyük fel, hogy a tér $m$ dimenziós, ami azt jelenti, hogy van
+%	\[
+%		\left\{ x_1,\ldots,x_m \right\}
+%	\]
+%	$m$ elemű lineárisan független generátorrendszere.
+%	Legyen $\left\{ y_1,\ldots,y_n \right\}$ egy lineárisan független.
+%	A Steinitz-lemma szerint ez a rendszer kiterjeszthető egy
+%	\[
+%		\left\{ y_1,\ldots,y_n,x_{n+1},\ldots,x_m \right\}
+%	\]
+%	generátorrendszerré, ami persze bázis is.
+%	Ezt kellett belátni.
+%\end{proof}
+
+Meggondoltuk tehát, hogy bármely véges generátorrendszerből elhagyható néhány elem úgy,
+hogy a rendszer lineárisan független generátorrendszerré váljon,
+és hasonlóan bármely lineárisan független rendszerhez, hozzátehető néhány elem úgy, hogy a
+rendszer lineárisan független generátorrendszerré váljon.
+}
+\frame{
+A független rendszerek cseréjéről  és a generátor rendszerek cseréjéről  szóló lemmák
+együttes alkalmazásaként kapjuk a következő lemmát.
+
+\begin{lemma}[bázis csere]
+	Legyen $\left\{ x_1,\ldots,x_m \right\}$ egy bázisa valamely vektortérnek,
+	és tegyük fel,
+	hogy egy $y$ vektorra
+	\[
+		y=\sum_{j=1}^m\eta_jx_j,
+	\]
+	ahol $\eta_k\neq 0$ valamely $1\leq k\leq m$ mellett.
+	Ekkor $y$ becserélhető a $k$-adik helyen a bázisba,
+	úgy hogy az is bázis maradjon, azaz az
+	\[
+		\left\{ x_1,\ldots,x_{k-1},y,x_{k+1},\ldots,x_m \right\}
+	\]
+	vektorrendszer is egy bázis.
+\end{lemma}
+}
+\end{document}
+
+%\begin{proof}
+%	Legyen a $B$ mátrix $j$-edik oszlopa $b_j$ és a $C$ mátrix $j$-edik sora $c_j$.
+%	Világos, hogy $B\in\mathbb{F}^{n\times r}, C\in\mathbb{F}^{r\times m}$ és
+%	$A=BC$.
+%	Ha $B$ oszlopai nem alkotnának lineárisan független rendszert, akkor
+%	lenne $B=B_1B_2$ előállítás,
+%	ahol $B_1\in\mathbb{F}^{n\times s}, B_2\in\mathbb{F}^{s\times r}$,
+%	ahol $s<r$.
+%	Ekkor persze
+%	\[
+%		A=BC=\left( B_1B_2 \right)C=B_1\left( B_2C \right)
+%	\]
+%	Itt $B_1$ mátrixnak $s$ oszlopa van, a
+%	$B_2C$ mátrixnak $s$ sora van,
+%	ami ellentomond annak, hogy $A$ feszítőrangja $r$.
+%	A sorrendszer lineárisan függetlensége is hasonlóan adódik.
+%\end{proof}
+
+\closingframes{}
