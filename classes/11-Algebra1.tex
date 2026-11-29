@@ -1,0 +1,457 @@
+\input{algebra.tex}
+
+\title[Algebra 1.]{Direkt összeg}
+\subtitle{Vektortér altereinek műveletei}
+\date[11. hét]{2026.~december 2-án}
+\renewcommand{\emph}[1]{\alert{\textit{#1}}}
+\begin{document}
+\openingframes{Tartalom}
+\section{Minkowski-összeg}
+\frame{
+\begin{definition}\index{Minkowski-összeg}
+	Legyen $V$ egy $\mathbb{F}$ test feletti vektortér és $H_1, H_2\subseteq V$ részhalmazok.
+	E két halmaz \emph{összegén} vagy \emph{Minkowski-összegén}
+	a
+	\[
+		H_1+H_2=\left\{ a+b:a\in H_1,b\in H_2 \right\}
+	\]
+	halmazt értjük.
+	Hasonlóan, $\alpha\in\mathbb{F}$ szám mellett jelölje
+	\[
+		\alpha H_1=\left\{ \alpha a:a\in H_1 \right\}
+	\]
+	az $\alpha$ szám és a $H_1$ halmaz szorzatát.
+\end{definition}
+Világos, hogy ha például $H_1$ üres, akkor $H_1+H_2$ is, és az $\alpha H_1$ halmazok is üresek.
+}
+\frame{
+Az alábbi tulajdonságok, a vektortér axiómák közvetlen következményei.
+Azokat a tulajdonságokat foglaljuk össze, amelyeket a vektortér axiómákból meg tudunk menteni
+a Minkowski-összegre és a számmal való szorzásra.
+\begin{proposition}\label{pr:Minkowski}
+	Legyenek $A,B\subseteq V$ a $V$ vektortér részhalmazai,
+	továbbá $\alpha,\beta\in\mathbb{F}$ számok.
+	Ekkor
+	\begin{enumerate}
+		\item $A+B=B+A$;
+		\item $\left( A+B \right)+C=A+\left( B+C \right)$;
+		\item $A+\left\{ 0 \right\}=A$;
+		\item $\alpha\left( A+B \right)=\alpha A+\alpha B$;
+		\item $\left( \alpha+\beta \right) A\subseteq \alpha A+\beta A$%
+%		      \footnote{
+%			      Egy $A\subseteq V$ halmazt \emph{affin halmaznak}\index{affin halmaz}
+%			      szokás mondani,
+%			      ha zárt az $1$ összegű lineáris kombinációra
+%			      (\emph{affin kombinációra}\index{affin kombináció})
+%			      nézve,
+%			      tehát ha a $\lambda A+\left( 1-\lambda \right)A\subseteq A$
+%			      tartalmazás teljesül minden $\lambda\in\mathbb{F}$
+%			      mellett.
+%			      Ha $A$ affin halmaz,
+%			      akkor a fordított egyenlőség is igaz feltéve, hogy $\alpha+\beta\neq 0$.
+%			      Ugyanis
+%			      $\alpha A+\beta A
+%				      =
+%				      \left( \alpha+\beta \right)\left( \frac{1}{\alpha+\beta}\left( \alpha A+\beta A \right) \right)
+%				      =
+%				      \left( \alpha+\beta \right)\left( \frac{\alpha}{\alpha+\beta}A+\frac{\beta}{\alpha+\beta}A \right)
+%				      \subseteq
+%				      \left( \alpha+\beta \right)A$.
+%		      };
+		\item $\alpha\left( \beta A \right)=\left( \alpha\beta \right)A$;
+		\item $1\cdot A=A$;
+	\end{enumerate}
+	Igaz továbbá, hogy ha $A\neq \emptyset$, akkor $A+V=V$ és $0\cdot A=\left\{ 0 \right\}$.
+\end{proposition}
+Ha $A\subseteq V$ legalább két elemű,
+akkor $A+\left( -A \right)\neq\left\{ 0 \right\}$, ami azt mutatja hogy a fenti 5. tartalmazás
+általában nem teljesülhet egyenlőségre.
+}
+\frame{
+Az alábbi állítás csak átfogalmazása az altér definíciójának.
+\begin{proposition}
+	A $V$ vektortér $N\subseteq V$ részhalmaza pontosan akkor altér $V$ a vektortérben,
+	ha
+	(a) $N\neq \emptyset$ és az
+	(b) $\alpha N+\beta N\subseteq N$ tartalmazás minden $\alpha,\beta\in\mathbb{F}$
+	mellett fennáll.
+\end{proposition}
+Láttuk korábban, hogy alterek közös része is altér.
+Ezt úgy interpretálhatjuk, hogy a legbővebb olyan altér,
+amelyet két előre megadott altér tartalmaz ezen alterek halmazelméleti közös része.
+Felmerül, hogy mi a legszűkebb olyan altér, amely mindkét előre megadott alteret tartalmazza.
+A válasz kézenfekvő, hiszen éppen ez a generált altér fogalma.
+Ha $H_1,H_2\subseteq V$ tetszőleges halmazok, akkor
+$\lin\left\{ H_1\cup H_2 \right\}$ a $H_1$ és $H_2$ halmazokat tartalmazó legszűkebb altér.
+Amennyiben altereket tartalmazó legszűkebb alteret keresünk,
+akkor többet is állíthatunk.
+}
+\frame{
+\begin{proposition}
+	Legyenek $M,N\subseteq V$ alterek.
+	Ekkor
+    \[
+	    \lin(M\cup N)=M+N,
+    \]
+	tehát alterek Minkowski-összege\index{Minkowski-összeg} is altér, 
+    sőt ez az $M$ és az $N$ altereket tartalmazó legszűkebb altér.
+\end{proposition}
+}
+%\begin{proof}
+%    Először is gondoljuk meg, hogy $M+N$ egy altér.
+%    Világos, hogy $M\cup N\subseteq M+N$,
+%    ezért $\lin\left( M\cup N \right)\subseteq \lin\left( M+N \right)=M+N$.
+%    Másrészt a $\lin\left( M\cup N \right)$ halmazra, 
+%    mint az $M\cup N$ halmazból képzett összes lineáris kombinációk halmazára gondolva
+%    látszik, hogy $M+N\subseteq \lin\left( M\cup N \right)$.
+%\end{proof}
+\frame{
+\begin{proposition}\label{pr:drosszeg2}
+	Legyenek $M$ és $N$ a $V$ vektortér végesen generált alterei.
+	Ekkor az $M+N$ altér is végesen generált,
+	továbbá
+	\[
+		\dim\left( M+N \right)=\dim(M)+\dim(N)-\dim \left( M\cap N \right).\qedhere
+	\]
+\end{proposition}
+}
+%\begin{proof}
+%	Világos, hogy $M$ egy generátorrendszerének és $N$ egy generátorrendszerének egyesítése
+%	generátorrendszere az $M+N$ altérnek is.
+%
+%	Legyen most $\left\{ p_1,\ldots,p_r \right\}$ bázis $M\cap N$-ben.
+%	Mivel egy lineárisan független rendszer kiegészíthető egy bázissá,
+%	ezért legyen
+%	$\left\{ m_1,\ldots,m_s,p_1,\ldots,p_r \right\}$ bázis $M$-ben,
+%	és
+%	$\left\{ p_1,\ldots,p_r,n_1,\ldots,n_t \right\}$ bázis $N$-ben,
+%	ahol $r,s,t$ nem negatív egészek.%
+%	\footnote{
+%		Figyeljünk arra, hogy $r=0$ is lehet, ha $M$ és $N$ diszjunktak.
+%		Ekkor $\left\{  \right\}$ a bázis a $\left\{ 0 \right\}$ altérben,
+%		azaz nincs egyetlen $p$-sem.
+%		Az összes $r$ elemet tartalmazó szumma ilyenkor üres, tehát értéke zérus.
+%	}
+%	Nyilvánvaló, hogy az
+%	\[
+%		\left\{ m_1,\ldots,m_s,p_1,\ldots,p_r,n_1,\ldots,n_t \right\}\tag{\dag}
+%	\]
+%	rendszer egy véges generátorrendszere az $M+N$ altérnek.
+%	Most megmutatjuk,
+%	hogy a $(\dag)$ rendszer lineárisan független is.
+%	Legyen ehhez
+%	\[
+%		\sum_{j=1}^s\alpha_j m_j+\sum_{j=1}^r\gamma_j p_j+\sum_{j=1}^t\beta_jn_j=0.\tag{\ddag}
+%	\]
+%	Ekkor persze
+%	\(
+%	\sum_{j=1}^s\alpha_j m_j =
+%	-\sum_{j=1}^r\gamma_j p_j
+%	-\sum_{j=1}^t\beta_jn_j
+%	\in
+%	M\cap N.
+%	\)
+%	Léteznek tehát $\delta_1,\ldots,\delta_r$ számok,
+%	amelyekre
+%	\(
+%	\sum_{j=1}^s\alpha_j m_j=
+%	\sum_{j=1}^r\delta_j p_j,
+%	\)
+%	emiatt a $(\ddag)$ egyenlőség a következő módon alakul:
+%	\[
+%		\sum_{j=1}^r\left( \delta_j+\gamma_j \right)p_j+\sum_{j=1}^t\beta_jn_j=0.
+%	\]
+%	No de, $\left\{ p_1,\ldots,p_r,n_1,\ldots,n_r \right\}$ lineárisan független,
+%	ezért itt minden együttható zérus.
+%	Speciálisan $\beta_j=0$ minden $j=1,\ldots,t$ mellett.
+%	Ezt $(\ddag)$-be visszaírva kapjuk, hogy
+%	\[
+%		\sum_{j=1}^s\alpha_j m_j+\sum_{j=1}^r\gamma_j p_j=0,
+%	\]
+%	amiből az $\left\{ m_1,\ldots,m_s,p_1,\ldots,p_r \right\}$ rendszer lineárisan függetlenségét használva kapjuk,
+%	hogy $\alpha_1=\dots=\alpha_s=\gamma_1=\dots=\gamma_r=0$.
+%
+%
+%	Megmutattuk tehát, hogy $(\dag)$ vektorrendszer bázisa $M+N$-nek.
+%	Mivel ennek elemszáma
+%	\begin{math}
+%		s+r+t=\left( s+r \right)+\left( r+t \right)-r,
+%	\end{math}
+%	ezért készen is vagyunk.
+%\end{proof}
+\section{Direkt összeg}
+\frame{
+Szokásos szóhasználat alterek esetén, hogy két alteret \emph{diszjunktnak}\index{diszjunkt alterek}
+mondunk,
+ha metszetük csak a vektortér zérus elemét tartalmazza.
+\begin{proposition}
+    \label{pr:direktosszegsorrend}
+    Legyenek az $M_1,\ldots,M_s\subseteq V$ alterek a $V$ vektortér alterei ($s\geq 2$).
+    Az alábbi feltételek ekvivalensek:
+    \begin{enumerate}
+		\item 
+            $\left( \sum_{j=1}^{k-1}M_j \right)\cap M_k
+			=
+			\left\{ 0 \right\}
+            $
+		    minden $k=2,\ldots,s$ mellett.
+        \item
+            A nullvektor egyféleképpen áll elő, mint $M_j$-beli vektorok összege,
+            azaz 
+            $u_j\in M_j, (j=1,\ldots,s)$ és $\sum_{j=1}^su_j=0$ esetén $u_j=0$ is teljesül minden $j$-re,
+        \item
+            $\left( \sum_{\substack{j=1\\j\neq k}}^sM_j \right)\cap M_k
+			=
+			\left\{ 0 \right\}
+            $
+		    minden $k=1,\ldots,s$ mellett.
+    \end{enumerate}
+    Azt mondjuk, hogy az $M_1,\ldots,M_s$ altereknek \emph{értelmezhető a direkt összege},   vagy a \emph{direkt összege értelmes}, ha a fenti feltételek egyike (ezért mindegyike) fennáll.
+\end{proposition}
+}
+%\begin{proof}[Az $1.\Rightarrow 2.$ igazolása]
+%    Ha $2.$ nem áll fenn, akkor valamely $u_j\in M_j$ vektorokra $\sum_{j=1}^su_j=0$ úgy áll fenn,
+%    hogy nem minden $u_j=0$.
+%    Legyen $k$ a legnagyobb olyan $j$ index, amihez nem zérus vektor tartozik.
+%    Világos, hogy van ilyen index; 
+%    világos, hogy $u_k\neq 0$, de
+%    \[
+%        u_1+\dots+u_k=0;
+%    \]
+%    így az is világos, hogy $2\leq k\leq s$.
+%    Ekkor persze $u_k$ egy nem zérus vektor az $\left( \sum_{j=1}^{k-1}M_j \right)\cap M_k$ altérben.
+%    Megmutattuk tehát, hogy ha $2.$ nem áll fenn, akkor valamely $k$ mellett $1.$ sem teljesül.
+%\end{proof}
+%\begin{proof}[A $2.\Rightarrow 3.$ igazolása]
+%        Legyen $v_k\in M_k$ olyan, hogy valamely $v_j\in M_j$ vektorokra 
+%        $v_k=\sum_{\substack{j=1\\j\neq k}}^sv_j$
+%        teljesül. 
+%        Ekkor persze 
+%        $v_k+\sum_{\substack{j=1\\j\neq k}}^s-v_j=0$. 
+%        No de, a $2.$ feltétel szerint ez csak úgy lehet, ha minden vektor zérus, speciálisan $v_k=0$.
+%        Az mutattuk meg tehát, hogy minden $k$ mellett a $k$-adik altér diszjunkt az összes többi összegétől.
+%\end{proof}
+%\begin{proof}[Végül a $3.\Rightarrow 1.$]
+%    Nyilvánvalóan következik a
+%    $\sum_{j=1}^{k-1}M_j
+%    \subseteq
+%    \sum_{\substack{j=1\\j\neq k}}^sM_j
+%    $
+%    tartalmazásból.
+%\end{proof}
+\frame{
+Ezek szerint a direkt összeg akkor értelmes, ha az alterek mindegyike diszjunkt az összes többi altér direkt összegétől.
+Azt gondoltuk meg éppen, hogy ezzel ekvivalens feltevés, 
+hogy minden altér diszjunkt csak a sorban előtte álló alterek direkt összegétől.
+E második tulajdonság úgy tűnhet mintha függne az alterek sorrendjétől, 
+de mivel ekvivalens az első tulajdonsággal,
+ezért persze nem függ az alterek sorrendjétől.
+Mind a kettő ugyanazt fejezi ki: A zérus vektor csak egyféleképpen áll elő, mint az egyes alterekből vett vektorok összege.
+
+A következő definíció szerint, amennyiben az alterek direkt összege értelmes, úgy a direkt összeg egyszerűen a szóban forgó alterek Minkowski-összege.
+}
+\frame{
+\begin{definition}[direkt összeg]
+	Legyenek az $M_1,\ldots,M_s\subseteq V$ alterek a $V$ vektortér alterei ($s\geq 2$).
+	Azt mondjuk, hogy az $N\subseteq V$ altér az $M_1,\ldots,M_s$ alterek \emph{direkt összege}\index{direkt összeg},
+	ha
+	\begin{enumerate}
+		\item $\sum_{j=1}^sM_j=N$,
+		\item $\left( \sum_{\substack{j=1\\j\neq k}}^sM_j \right)\cap M_k
+			      =
+			      \left\{ 0 \right\}$
+		      minden $k=1,\ldots,s$ mellett.
+	\end{enumerate}
+	Ekkor a $N$-et $$N=M_1\oplus\dots\oplus M_s$$ módon jelöljük.
+\end{definition}
+Külön érdemes figyelni az $s=2$, tehát csak két altér direkt összegének esetére.
+Ilyenkor a fenti definíció azt jelenti,
+hogy az $M_1$ és $M_2$ diszjunkt alterekre $N=M_1+M_2$.
+}
+\frame{
+A 3. feltétel előnye, hogy ennek alapján teljesen világos, hogy az
+$M_1\oplus\dots\oplus M_s$ direkt összeg nem függ az alterek sorrendjétől.
+Az evvel ekivalens 1. feltevés előnye pedig,
+hogy ha képeznünk kell az $M_1,\ldots,M_s$ alterek direkt összegét,
+akkor rekurzívan járhatunk el:
+ha a korábbi lépésben ellenőriztük, hogy az $M_1\oplus\dots\oplus M_{n-1}$ értelmes, akkor
+a következő lépésben csak azt kell ellenőriznünk,
+hogy $M_n$ diszjunkt az első $n-1$ altér direkt összegétől.
+\begin{proposition}
+	Legyen az $M_1,\ldots,M_s,N\subseteq V$ a $V$ vektortér altere.
+	Az $N=M_1\oplus\dots\oplus M_s$ pontosan akkor teljesül,
+	ha
+	\begin{enumerate}
+		\item minden $k=1,\ldots,s$ mellett $M_k\subseteq N$, és
+		\item
+            minden $v\in N$ vektorhoz létezik egyetlen $\left\{ v_1,\ldots,v_s \right\}\subseteq V$ vektorrendszer,
+            amelyre $v_j\in M_j, j=1,\ldots,s$ és
+		      \[
+			      v=\sum_{j=1}^sv_j.\qedhere
+		      \]
+	\end{enumerate}
+\end{proposition}
+}
+%\begin{proof}
+%	Tegyük fel, hogy $N$ direkt összege az $M_1,\ldots,M_s$ altereknek.
+%	Minden szóba jövő $k$-ra $M_k\subseteq\sum_{j=1}^sM_j=N.$
+%	Mivel $N=M_1+\dots+M_s$, ezért minden $v\in N$-hez létezik $v_j\in M_j$, hogy
+%	$v=v_1+\dots+v_s$.
+%	Most tegyük fel, hogy $v$ előáll $v=u_1+\dots+u_s$ alakban is,
+%	ahol $u_j\in M_j$ minden $j=1,\ldots,s$ mellett.
+%	Ekkor 
+%	\[
+%        0=\sum_{\substack{j=1}}^s\left( v_j-u_j \right), \text{ ahol } v_j-u_j\in M_j.
+%	\]
+%	No de, a direkt összeg értelmes, ezért ez csak úgy lehet, hogy $v_j=u_j$ áll fenn minden $j=1,\ldots,s$ mellett,
+%    azaz az előállítás valóban egyértelmű is.
+%
+%	Megfordítva,
+%	most azt tegyük fel, hogy a két feltétel fennáll.
+%    Ekkor $1.$ szerint $\sum_{j=1}^sM_j\subseteq N+\dots+N=N$,
+%	és $2.$ szerint $N\subseteq M_1+\dots+M_s$,
+%	amiből már
+%	\begin{math}
+%		\sum_{j=1}^sM_j=N
+%	\end{math}
+%	következik is.
+%    \\
+%    Persze 2. speciálisan az $N$ altér nullvektorára is igaz, ami azt jelenti, hogy az alterek direkt összege értelmes.
+%\end{proof}
+\frame{
+Érdemes észrevenni,
+hogy a fenti állítás 2. feltétele nem más mint az alábbi két feltétel együttesének tömör megfogalmazása:
+\emph{
+	\begin{itemize}
+		\item[2a.] $N\subseteq M_1+\ldots+M_s$,
+		\item[2b.] $v_j\in M_j, (j=1,\ldots,s)$ és $\sum_{j=1}^sv_j=0$ esetén minden $j$ mellett $v_j=0$.
+	\end{itemize}
+}
+
+Megint csak a két vektortér speciális esetére figyelve
+azt igazoltuk, hogy $N$ pontosan akkor az $M_1$ és $M_2$ direkt összege,
+ha $M_1$ és $M_2$ olyan alterei $N$-nek, hogy $N$ minden eleme előáll,
+de csak egyféleképpen egy $M_1$ és egy $M_2$-beli vektor összegeként.
+}
+\frame{
+\begin{proposition}
+	Legyenek az $M_1,\ldots,M_s\subseteq V, (s\geq 2)$ alterek a $V$ vektortér olyan végesen generált alterei,
+	amelyekre
+	\(
+	N=M_1\oplus\dots\oplus M_s.
+	\)
+	Ekkor
+	\(
+	\dim(N)=
+	\dim(M_1)+\dots+\dim(M_s).
+	\)
+    \label{pr:drosszeg}
+\end{proposition}
+%\begin{proof}
+%	Az $s=2$ eset éppen \aref{pr:drosszeg2}. állítás,
+%	hiszen a $\left\{ 0 \right\}$ triviális altér nulla dimenziós.
+%	Most tegyük fel, hogy $s$-nél kisebb számokra igaz az állítás,
+%	és lássuk be $s$-re. $s>2.$
+%	Legyen $M=\sum_{j=1}^{s-1}M_j.$
+%	Világos, hogy $M=M_1\oplus\dots\oplus M_{s-1}$ és $M\oplus M_s=N$.
+%	A már igazolt $s=2$ eset és az indirekt feltevés szerint
+%	\[
+%		\dim(N)
+%		=
+%		\dim(M)+\dim(M_s)
+%		=
+%		\sum_{j=1}^{s-1}\dim(M_j)+\dim(M_s)
+%		=
+%		\sum_{j=1}^{s}\dim(M_j).\qedhere
+%	\]
+%\end{proof}
+Az állításból azonnal adódik,
+hogy \emph{ha az $M_1, M_2, \dots,M_s$ alterek bázisait, egy közös vektorrendszerbe tesszük,
+akkor az így kapott vektorrendszer az $N$ tér egy bázisává válik}.
+Világos ugyanis, hogy az egyesített rendszer $N$-nek generátorrendszere,
+és az elemeinek száma éppen $\dim(N)$.
+Azt kaptuk tehát, hogy ez egy minimális generátorrendszere $N$-nek,
+ergo egy bázis.
+}
+
+\section{Direkt kiegészítő}
+\frame{
+\begin{proposition}\index{direkt kiegészítő}
+	Legyen $V$ egy véges dimenziós vektortér, és $M\subseteq V$ egy altér.
+	Ekkor létezik $N\subseteq V$ altér,
+	amelyre $M\oplus N=V$.
+	Egy ilyen alteret az $M$ altér egy \emph{direkt kiegészítőjének} nevezünk.
+	Az $N$ altér valamennyi direkt kiegészítője egymással izomorf.
+\end{proposition}
+%\begin{proof}
+%    Vegyünk fel $M$-ben egy $\{m_1,\ldots,m_r\}$ bázist.
+%    Ez persze $V$-ben is lineárisan független, 
+%    ezért kiegészíthető a $V$ egy $\left\{ m_1,\ldots,m_r,n_1,\ldots,n_s \right\}$ bázisává.
+%    Definiálja $N=\lin\left\{ n_1,\ldots,n_s \right\}$.
+%    
+%    Ha $x\in N\cap M$, akkor $x$ egyrészt $x=\sum_{j=1}^r\alpha_jm_j$, 
+%    másrészt $x=\sum_{j=1}^s\beta_jn_j$ alakú.
+%    Ebből azt kapjuk, hogy
+%    \[
+%        \sum_{j=1}^r\alpha_jm_j+\sum_{j=1}^s-\beta_jn_j=0.
+%    \]
+%    No de, $V$ fenti bázisa lineárisan független is,
+%    ezért a kiemelt lineáris kombináció minden együtthatója zérus, ami azt jelenti, hogy $x=0$,
+%    azaz $M\cap N=\left\{ 0 \right\}$.
+%    Az $M$ és $N$ alterek direkt összege tehát értelmes.
+%    Az is világos, hogy ha $x\in V$ egy tetszőleges vektor, akkor valamely $\alpha_1,\ldots,\alpha_r$ és valamely $\beta_1,\ldots,\beta_s$ együtthatók mellett
+%    \[
+%        \sum_{j=1}^r\alpha_jm_j+\sum_{j=1}^s\beta_jn_j=x,
+%    \]
+%    hiszen a $V$ fenti bázisa egyben $V$ generátorrendszere is.
+%    Ha itt az első szumma értékét $u$-val jelöljük, a második szumma értékét pedig $v$-vel,
+%    akkor az $u\in M$ és a $v\in N$ vektorokra $u+v=x$,
+%    ergo $M+N=V$.
+%    Ez azt jelenti, hogy konstruáltunk $N\subseteq V$ alteret, amelyre $M\oplus N=V$ teljesül.
+%
+%    Ha $L\subseteq V$ egy másik olyan altere $V$-nek, amire $M\oplus L=V$ fennáll,
+%    akkor felhasználva a dimenziók összeadásáról szóló állítást azt kapjuk, hogy
+%    \[
+%        \dim(L)=\dim(V)-\dim(M)=\dim(N).
+%    \]
+%    Emlékezzünk arra, hogy végesen generált vektorterek izomorf voltának szükséges és elegendő feltétele, hogy a két altér dimenzió száma  azonos legyen.
+%    Megmutattuk tehát, hogy az $M$ altér bármely direkt kiegészítője egymással izomorf.
+%\end{proof}
+Egy altérnek sok-sok direkt kiegészítője lehet.
+Például tekintsük a folytonos függvények $C\left[ 0,1 \right]$ vektorterét $\mathbb{R}$ felett,
+és legyen $N$ az az altér, amely azon $f\in C\left[ 0,1 \right]$ függvényeket tartalmazza,
+amelyekre $f\left( 0 \right)=0$.
+Látható, hogy tetszőleges $g\in C\left[ 0,1 \right]$ függvényre, amelyre $g\left( 0 \right)\neq 0$,
+a $g$ által generált egydimenziós altér direkt kiegészítője az $N$ altérnek.
+\pause
+
+Segítség:
+\[
+    f=\left( f-\frac{f\left( 0 \right)}{g\left( 0 \right)}g \right)
+    +
+    \frac{f\left( 0 \right)}{g\left( 0 \right)}g.
+\]
+}
+\frame{
+Gondoljuk meg a fenti példa következő általánosítását.
+Legyen $V$ (egy nem feltétlen véges dimenziós) vektortér, és $\Lambda:V\to\mathbb{F}$
+egy lineáris funkcionál.
+Ekkor tetszőleges $x_0\notin\ker\Lambda$ mellett
+\[
+    \ker\Lambda\oplus\lin\left\{ x_0 \right\}=V
+\]
+teljesül, tehát egy $\Lambda\neq 0$ lineáris funkcionál magterének van egydimenziós direkt kiegészítője.
+\pause
+
+Segítség:
+\[
+    x=\left( x-\frac{\Lambda\left( x \right)}{\Lambda\left( x_0 \right)}x_0 \right)
+    +
+    \frac{\Lambda\left( x \right)}{\Lambda\left( x_0 \right)}x_0.
+\]
+\pause
+\emph{Vajon igaz-e, hogy $\ker\Lambda$ altér minden direkt kiegészítője egy dimenziós altere $V$-nek?}
+}
+\closingframes{Köszönöm a türelemet}
+\end{document}
+

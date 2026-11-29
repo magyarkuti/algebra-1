@@ -1,0 +1,414 @@
+\input{algebra.tex}
+
+\title[Algebra 1.]{Lineáris operációk }
+\subtitle{Minkowski-összeg}
+\date[9. hét]{2026.~november 30-án}
+\renewcommand{\emph}[1]{\alert{\textit{#1}}}
+\begin{document}
+\openingframes{Tartalom}
+
+\section{Lineáris operátor fogalma}
+\frame{
+\begin{definition}[lineáris operátor]
+	Legyenek $V,W$ ugyanazon $\mathbb{F}$ test feletti vektorterek.
+	Az $A:V\to W$ függvényt \emph{lineáris operációnak}\index{lineáris operáció} mondjuk,
+	ha az
+	\begin{displaymath}
+		A\left( \alpha x+\beta y \right)=
+		\alpha A\left( x \right)+\beta A\left( y \right)
+	\end{displaymath}
+	azonosság teljesül minden $x,y\in V$ és minden $\alpha,\beta\in\mathbb{F}$ mellett.
+
+	Ha $V=W$, akkor a \emph{lineáris transzformáció}\index{lineáris transzformáció} kifejezést is használjuk,
+	ha pedig $W=\mathbb{F}$,
+	akkor szokásos még a \emph{lineáris funkcionál}\index{lineáris funkcionál} szó összetétel is.
+
+	A $V\to W$ összes lineáris operációk halmazát $L\left( V,W \right)$ módon jelöljük.
+
+	A $V=W$ esetben a rövidség kedvéért csak $L\left( V \right)$-t írunk.
+\end{definition}
+}
+\frame{
+Láttuk korábban, hogy ha $A$ egy $m\times n$ méretű mátrix,
+akkor $x\in\mathbb{F}^n$ oszlopvektor mellett az
+\[
+	x\mapsto A\cdot x,\
+\]
+mátrix szorzás egy $\mathbb{F}^n\to\mathbb{F}^m$ lineáris operációt definiál.
+Hasonlóan,
+ha most $x\in\mathbb{F}^m$ sorvektort jelöl akkor az
+\[
+	x\mapsto x\cdot A
+\]
+szorzás egy $\mathbb{F}^m\to\mathbb{F}^n$ lineáris operációt jelent.
+}
+\frame{
+\begin{defprop}
+	Legyen $A\in L\left( V,W \right)$ egy lineáris operáció.
+	Ennek értékkészlete egy altér,
+	amelyet $\im A$ módon jelölünk.
+	Azon pontok halmaza,
+	amelyeket $A$ operátor a $W$ tér zérus elemébe képez egy alteret alkotnak,
+	amelyet $\ker A$ módon jelölünk.
+
+	Az $L\left( V,W \right)$ lineáris operációk halmaza a szokásos függvény műveletekkel vektorteret alkot.
+\end{defprop}
+A jelölések tehát:
+\[
+	\im A=\left\{ y\in W:\text{létezik } x\in V, A(x)=y \right\},
+	\qquad
+	\ker A=
+	\left\{ x\in V:A\left( x \right)=0 \right\}.
+\]
+\begin{proposition}
+	Egy lineáris leképezés pontosan akkor injektív, ha $\ker A=\left\{ 0 \right\}$.
+	Egy injektív lineáris leképezés inverz függvénye egy $\im A\to V$ lineáris operátor.
+	Az $A\in L\left( V,W \right)$ injektív lineáris leképezés inverzét $A^{-1}$ módon jelöljük.
+
+	Lineáris leképezések kompozíciója is lineáris.
+\end{proposition}
+}
+\frame{
+Tekinthetünk az $A$ mátrixra mint az $x\mapsto A\cdot x$ lineáris operátorra.\\
+
+Gondoljuk meg, hogy mit jelent egy ilyen mátrixnak mint lineáris transzformációnak az injektivitása
+vagy a szürjektivitása.
+%Ennek inverze az $x\mapsto A^{-1}\cdot x$ operátor,
+%ahol $A^{-1}$ az inverz mátrixot jelöli, hiszen
+%$Ax=y$ pontosan akkor teljesül, ha $x=A^{-1}y$.
+
+Itt jegyezem meg, hogy a tradíciókat követve egy $A$ lineáris operáció esetén az $x$ vektor
+$A\left( x \right)$ képét a zárójeleket elhagyva $Ax$ módon írjuk.
+Hasonlóan az $A\circ B$ kompozíciót is $AB$ módon jelöljük.
+}
+\frame{
+\begin{proposition}
+	Legyen $A\in L\left( V,W \right)$ egy lineáris operáció.
+	Ekkor
+	\begin{enumerate}
+		\item ha $A$ injektív és $\left\{ y_1,\ldots,y_m \right\}\subseteq V$
+		      lineárisan független,
+		      akkor
+		      $\left\{ Ay_1,\ldots,Ay_m \right\}$ is lineárisan független.
+		\item ha $A$ szürjektív és $\left\{ x_1,\ldots,x_n \right\}\subseteq V$
+		      generátorrendszer,
+		      akkor
+		      $\left\{ Ax_1,\ldots,Ax_n \right\}$ is generátorrendszere $W$-nek.
+		\item ha $A$ bijekció és $\left\{ e_1,\ldots,e_n \right\}\subseteq V$
+		      bázis,
+		      akkor
+		      $\left\{ Ae_1,\ldots,Ae_n \right\}$ is bázis $W$-ben.
+		      \qedhere
+	\end{enumerate}
+\end{proposition}
+}
+\frame{
+\begin{definition}[izomorf vektorterek]\index{izomorf vektorterek}\index{izomorfizmus}
+	Egy $A:V\to W$ függvényt \emph{izomorfizmusnak}\index{izomorfizmus} mondunk,
+	ha $A$ lineáris bijekció.
+	Az ugyanazon test feletti $V,W$ vektortereket egymással \emph{izomorf vektortérnek} mondjuk,
+	ha létezik $A:V\to W$ izomorfizmus.
+\end{definition}
+Gondoljuk meg, hogy az azonos test feletti vektorterek izomorfizmusa egy ekvivalencia reláció,
+azaz (1) minden vektortér izomorf saját magával; (2) ha $V$ izomorf $W$-vel,
+akkor $W$ is $V$-vel; (3) ha $V_1$ és $V_2$ izomorfak, továbbá ha $V_2$ és $V_3$ izomorfak, akkor
+$V_1$ és $V_3$ is izomorfak.
+\begin{proposition}
+	Minden az $\mathbb{F}$ test feletti véges dimenziós $V$ vektortér izomorf az $\mathbb{F}^{\dim(V)}$
+	koordináta-térrel.
+\end{proposition}
+}
+%\begin{proof}
+%	Rögzítsünk egy $\left\{ e_1,\ldots,e_n \right\}$ bázist $V$-ben.
+%	Definiálja $\Psi:\mathbb{F}^n\to V$ a következő függvényt:
+%	\[
+%		\begin{pmatrix}
+%			\alpha_1 \\ \vdots\\ \alpha_n
+%		\end{pmatrix}
+%		\mapsto\sum_{j=1}^n\alpha_je_j
+%	\]
+%	Könnyű számolással ellenőrizhető,
+%	hogy $\Psi$ egy lineáris operáció,
+%	a bázis lineárisan függetlenségét használva adódik $A$ injektivitása,
+%	a szürjektivitás pedig a bázis generátorrendszer tulajdonságát használva igazolható.
+%\end{proof}
+\frame{
+\begin{definition}[koordináta]\index{koordináta}
+	Legyen $\left\{ e_1,\ldots,e_n \right\}$ egy bázisa a $V$ vektortérnek.
+	Tudjuk, hogy minden $v\in V$ vektor egyetlen egyféleképpen, de előáll mint a bázisvektorok egy lineáris kombinációja.
+	Ha ez $v=\sum_{j=1}^n\alpha_je_j$, akkor az
+	\begin{math}
+		\begin{pmatrix}
+			\alpha_1 \\ \vdots\\ \alpha_n
+		\end{pmatrix}
+		\in
+		\mathbb{F}^n
+	\end{math}
+	vektort az $x$ vektor $\left\{ e_1,\ldots,e_n \right\}$ bázisban felírt koordináta-vektorának nevezzük.
+\end{definition}
+}
+\frame{
+Pont azt mutattuk meg, hogy egy rögzített bázis mellett az a leképezés,
+amely egy vektorhoz hozzárendeli a bázisban felírt koordinátáit, egy izomorfizmus
+a vektortér és a koordináta-tere közt.
+Az eddigiek összefoglalásaként kapjuk az alábbi állítást.
+\begin{proposition}
+	Legyenek $V$ és $W$ ugyanazon test feletti végesen generált vektorterek.
+	E két vektortér pontosan akkor izomorf, ha azonos dimenziósak.
+\end{proposition}
+}
+%\begin{proof}
+%	Ha $V$ izomorf $W$-vel, akkor létezik köztük izomorfizmus.
+%	No de, izomorfizmus bázist bázisra visz, ami azt jelenti, hogy azonos elemszámú
+%	bázisa van mindkét térnek.
+%
+%	Ha $\dim(V)=\dim(W)=n$, akkor mindkét vektortér izomorf $\mathbb{F}^n$ vektortérrel,
+%	ergo egymással is izomorfak.
+%\end{proof}
+\frame{
+Fontos látni, hogy a vektor koordináta-vektora függ a bázis megválasztásától.
+Akár ha csak a bázisban az elemek sorrendjét megváltoztatjuk,
+már akkor is változik a vektort koordináta-vektora.
+A csere lemmák összefoglalásaként kapjuk,
+hogy milyen módon változnak egy rögzített vektor koordinátái,
+ha a bázisban egy elemet megváltoztatunk.
+Ezt nevezik elemi bázistranszformációnak.
+}
+\frame{\frametitle{Elemi bázistranszformáció}
+\begin{lemma}
+    Legyen $\left\{ x_1,\ldots,x_m \right\}$ egy bázisa valamely vektortérnek,
+	és tegyük fel,
+	hogy egy $y$ olyan vektor
+	\(
+	y=\sum_{j=1}^m\eta_jx_j,
+	\)
+	ahol $\eta_k\neq 0$ valamely $1\leq k\leq m$ mellett.
+	Láttuk $y$ becserélhető a $k$-adik helyen a bázisba,
+	tehát az
+	\(
+	\left\{ x_1,\ldots,x_{k-1},y,x_{k+1},\ldots,x_m \right\}
+	\)
+	vektorrendszer is bázis marad.
+	Tegyük fel továbbá, hogy $a\in V$ vektor koordinátái ismertek az eredeti bázisban,
+	\(
+	a=
+	\sum_{j=1}^m\alpha_j x_j.
+	\)
+	Ekkor ugyanez az $a$ vektor az új bázisban kifejezve
+	\(
+	a=
+	\sum_{\substack{j=1,\\j\neq k}}^n\left( \alpha_j-\eta_j\delta \right)x_j
+	+\delta y_k,
+	\)
+	ahol $\delta=\frac{\alpha_k}{\eta_k}$.
+
+\end{lemma}
+}
+\frame{\frametitle{Elemi bázistranszformáció}
+	Táblázatban:
+	\begin{eqnarray*}\label{alg:bazistrafo}
+		\begin{array}{c|cc}
+			       & y              & a                       \\
+			\hline
+			x_1    & \eta_1         & \alpha_1                \\
+			\vdots & \vdots         & \vdots                  \\
+			x_k    & \boxed{\eta_k} & \alpha_k                \\
+			\vdots & \vdots         & \vdots                  \\
+			x_m    & \eta_m         & \alpha_m                \\
+			\hline
+			       & \delta         & \frac{\alpha_k}{\eta_k}
+		\end{array}
+		&\implies&
+		\begin{array}{c|c}
+			                 & a                     \\
+			\hline
+			x_1              & \alpha_1-\eta_1\delta \\
+			\vdots           & \vdots                \\
+			y                & \delta                \\
+			\vdots           & \vdots                \\
+			x_m              & \alpha_m-\eta_m\delta \\
+			\hline
+			\phantom{\delta} &
+		\end{array}
+	\end{eqnarray*}
+}
+\section{Minkowski-összeg}
+\frame{
+\begin{definition}\index{Minkowski-összeg}
+	Legyen $V$ egy $\mathbb{F}$ test feletti vektortér és $H_1, H_2\subseteq V$ részhalmazok.
+	E két halmaz \emph{összegén} vagy \emph{Minkowski-összegén}
+	a
+	\[
+		H_1+H_2=\left\{ a+b:a\in H_1,b\in H_2 \right\}
+	\]
+	halmazt értjük.
+	Hasonlóan, $\alpha\in\mathbb{F}$ szám mellett jelölje
+	\[
+		\alpha H_1=\left\{ \alpha a:a\in H_1 \right\}
+	\]
+	az $\alpha$ szám és a $H_1$ halmaz szorzatát.
+\end{definition}
+Világos, hogy ha például $H_1$ üres, akkor $H_1+H_2$ is, és az $\alpha H_1$ halmazok is üresek.
+}
+\frame{
+Az alábbi tulajdonságok, a vektortér axiómák közvetlen következményei.
+Azokat a tulajdonságokat foglaljuk össze, amelyeket a vektortér axiómákból meg tudunk menteni
+a Minkowski-összegre és a számmal való szorzásra.
+\begin{proposition}\label{pr:Minkowski}
+	Legyenek $A,B\subseteq V$ a $V$ vektortér részhalmazai,
+	továbbá $\alpha,\beta\in\mathbb{F}$ számok.
+	Ekkor
+	\begin{enumerate}
+		\item $A+B=B+A$;
+		\item $\left( A+B \right)+C=A+\left( B+C \right)$;
+		\item $A+\left\{ 0 \right\}=A$;
+		\item $\alpha\left( A+B \right)=\alpha A+\alpha B$;
+		\item $\left( \alpha+\beta \right) A\subseteq \alpha A+\beta A$%
+%		      \footnote{
+%			      Egy $A\subseteq V$ halmazt \emph{affin halmaznak}\index{affin halmaz}
+%			      szokás mondani,
+%			      ha zárt az $1$ összegű lineáris kombinációra
+%			      (\emph{affin kombinációra}\index{affin kombináció})
+%			      nézve,
+%			      tehát ha a $\lambda A+\left( 1-\lambda \right)A\subseteq A$
+%			      tartalmazás teljesül minden $\lambda\in\mathbb{F}$
+%			      mellett.
+%			      Ha $A$ affin halmaz,
+%			      akkor a fordított egyenlőség is igaz feltéve, hogy $\alpha+\beta\neq 0$.
+%			      Ugyanis
+%			      $\alpha A+\beta A
+%				      =
+%				      \left( \alpha+\beta \right)\left( \frac{1}{\alpha+\beta}\left( \alpha A+\beta A \right) \right)
+%				      =
+%				      \left( \alpha+\beta \right)\left( \frac{\alpha}{\alpha+\beta}A+\frac{\beta}{\alpha+\beta}A \right)
+%				      \subseteq
+%				      \left( \alpha+\beta \right)A$.
+%		      };
+		\item $\alpha\left( \beta A \right)=\left( \alpha\beta \right)A$;
+		\item $1\cdot A=A$;
+	\end{enumerate}
+	Igaz továbbá, hogy ha $A\neq \emptyset$, akkor $A+V=V$ és $0\cdot A=\left\{ 0 \right\}$.
+\end{proposition}
+Ha $A\subseteq V$ legalább két elemű,
+akkor $A+\left( -A \right)\neq\left\{ 0 \right\}$, ami azt mutatja hogy a fenti 5. tartalmazás
+általában nem teljesülhet egyenlőségre.
+}
+\frame{
+Az alábbi állítás csak átfogalmazása az altér definíciójának.
+\begin{proposition}
+	A $V$ vektortér $N\subseteq V$ részhalmaza pontosan akkor altér $V$ a vektortérben,
+	ha
+	(a) $N\neq \emptyset$ és az
+	(b) $\alpha N+\beta N\subseteq N$ tartalmazás minden $\alpha,\beta\in\mathbb{F}$
+	mellett fennáll.
+\end{proposition}
+Láttuk korábban, hogy alterek közös része is altér.
+Ezt úgy interpretálhatjuk, hogy a legbővebb olyan altér,
+amelyet két előre megadott altér tartalmaz ezen alterek halmazelméleti közös része.
+}
+\frame{
+Felmerül, hogy mi a legszűkebb olyan altér, amely mindkét előre megadott alteret tartalmazza.
+
+A válasz kézenfekvő, hiszen éppen ez a generált altér fogalma.
+Ha $H_1,H_2\subseteq V$ tetszőleges halmazok, akkor
+$\lin\left\{ H_1\cup H_2 \right\}$ a $H_1$ és $H_2$ halmazokat tartalmazó legszűkebb altér.
+}
+\frame{
+Amennyiben altereket tartalmazó legszűkebb alteret keresünk,
+akkor többet is állíthatunk.
+\begin{proposition}
+	Legyenek $M,N\subseteq V$ alterek.
+	Ekkor
+    \[
+	    \lin(M\cup N)=M+N,
+    \]
+	tehát alterek Minkowski-összege\index{Minkowski-összeg} is altér, 
+    sőt ez az $M$ és az $N$ altereket tartalmazó legszűkebb altér.
+\end{proposition}
+}
+%\begin{proof}
+%    Először is gondoljuk meg, hogy $M+N$ egy altér.
+%    Világos, hogy $M\cup N\subseteq M+N$,
+%    ezért $\lin\left( M\cup N \right)\subseteq \lin\left( M+N \right)=M+N$.
+%    Másrészt a $\lin\left( M\cup N \right)$ halmazra, 
+%    mint az $M\cup N$ halmazból képzett összes lineáris kombinációk halmazára gondolva
+%    látszik, hogy $M+N\subseteq \lin\left( M\cup N \right)$.
+%\end{proof}
+\frame{
+\begin{proposition}\label{pr:drosszeg2}
+	Legyenek $M$ és $N$ a $V$ vektortér végesen generált alterei.
+	Ekkor az $M+N$ altér is végesen generált,
+	továbbá
+	\[
+		\dim\left( M+N \right)=\dim(M)+\dim(N)-\dim \left( M\cap N \right).\qedhere
+	\]
+\end{proposition}
+}
+%\begin{proof}
+%	Világos, hogy $M$ egy generátorrendszerének és $N$ egy generátorrendszerének egyesítése
+%	generátorrendszere az $M+N$ altérnek is.
+%
+%	Legyen most $\left\{ p_1,\ldots,p_r \right\}$ bázis $M\cap N$-ben.
+%	Mivel egy lineárisan független rendszer kiegészíthető egy bázissá,
+%	ezért legyen
+%	$\left\{ m_1,\ldots,m_s,p_1,\ldots,p_r \right\}$ bázis $M$-ben,
+%	és
+%	$\left\{ p_1,\ldots,p_r,n_1,\ldots,n_t \right\}$ bázis $N$-ben,
+%	ahol $r,s,t$ nem negatív egészek.%
+%	\footnote{
+%		Figyeljünk arra, hogy $r=0$ is lehet, ha $M$ és $N$ diszjunktak.
+%		Ekkor $\left\{  \right\}$ a bázis a $\left\{ 0 \right\}$ altérben,
+%		azaz nincs egyetlen $p$-sem.
+%		Az összes $r$ elemet tartalmazó szumma ilyenkor üres, tehát értéke zérus.
+%	}
+%	Nyilvánvaló, hogy az
+%	\[
+%		\left\{ m_1,\ldots,m_s,p_1,\ldots,p_r,n_1,\ldots,n_t \right\}\tag{\dag}
+%	\]
+%	rendszer egy véges generátorrendszere az $M+N$ altérnek.
+%	Most megmutatjuk,
+%	hogy a $(\dag)$ rendszer lineárisan független is.
+%	Legyen ehhez
+%	\[
+%		\sum_{j=1}^s\alpha_j m_j+\sum_{j=1}^r\gamma_j p_j+\sum_{j=1}^t\beta_jn_j=0.\tag{\ddag}
+%	\]
+%	Ekkor persze
+%	\(
+%	\sum_{j=1}^s\alpha_j m_j =
+%	-\sum_{j=1}^r\gamma_j p_j
+%	-\sum_{j=1}^t\beta_jn_j
+%	\in
+%	M\cap N.
+%	\)
+%	Léteznek tehát $\delta_1,\ldots,\delta_r$ számok,
+%	amelyekre
+%	\(
+%	\sum_{j=1}^s\alpha_j m_j=
+%	\sum_{j=1}^r\delta_j p_j,
+%	\)
+%	emiatt a $(\ddag)$ egyenlőség a következő módon alakul:
+%	\[
+%		\sum_{j=1}^r\left( \delta_j+\gamma_j \right)p_j+\sum_{j=1}^t\beta_jn_j=0.
+%	\]
+%	No de, $\left\{ p_1,\ldots,p_r,n_1,\ldots,n_r \right\}$ lineárisan független,
+%	ezért itt minden együttható zérus.
+%	Speciálisan $\beta_j=0$ minden $j=1,\ldots,t$ mellett.
+%	Ezt $(\ddag)$-be visszaírva kapjuk, hogy
+%	\[
+%		\sum_{j=1}^s\alpha_j m_j+\sum_{j=1}^r\gamma_j p_j=0,
+%	\]
+%	amiből az $\left\{ m_1,\ldots,m_s,p_1,\ldots,p_r \right\}$ rendszer lineárisan függetlenségét használva kapjuk,
+%	hogy $\alpha_1=\dots=\alpha_s=\gamma_1=\dots=\gamma_r=0$.
+%
+%
+%	Megmutattuk tehát, hogy $(\dag)$ vektorrendszer bázisa $M+N$-nek.
+%	Mivel ennek elemszáma
+%	\begin{math}
+%		s+r+t=\left( s+r \right)+\left( r+t \right)-r,
+%	\end{math}
+%	ezért készen is vagyunk.
+%\end{proof}
+\closingframes{Köszönöm a türelemet}
+
+
+\end{document}
