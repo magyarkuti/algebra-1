@@ -1,0 +1,363 @@
+\input{algebra.tex}
+
+\title[Algebra 1.]{Vektortér faktortere}
+\subtitle{Izomorfiatételek}
+\date{2026. december 6-én}
+\renewcommand{\emph}[1]{\alert{\textit{#1}}}
+\begin{document}
+\openingframes{}
+\section{Ekvivalencia reláció a vektortéren}
+\frame{
+\begin{definition}
+	Legyen $V$ egy vektortér és $M\subseteq V$ egy adott altér.
+	Definiáljuk a $\sim$ relációt a vektortér elemei felett:
+	$x\sim y$ pontosan akkor, ha $x-y\in M$.
+\end{definition}
+Látható, hogy $\sim$ ekvivalencia reláció,
+hiszen
+\begin{enumerate}
+	\item reflexív,
+	      ugyanis $x-x=0\in M$ minden $x\in V$-re,
+	\item szimmetrikus,
+	      ugyanis $x-y\in M$ mellett $y-x=-\left( x-y \right)\in -M=M$,
+	\item tranzitív,
+	      ugyanis $x-y\in M$ és $y-z\in M$ esetén $x-z=\left( x-y \right)+\left( y-z \right)\in M+M=M$
+\end{enumerate}
+Legyen adott $x\in V$ mellett az $x$ elemet tartalmazó ekvivalencia osztály $M_x$,
+azaz
+\[
+	M_x=
+	\left\{ u\in V:u\sim x \right\}.
+\]
+}
+\frame{
+Tudjuk, hogy az összes ekvivalencia osztályok $\left\{ M_x:x\in V \right\}$ halmazrendszere
+a $V$ egy partícióját alkotja,
+ami azt jelenti, hogy 
+\begin{itemize}
+    \item 
+    $V=\cup_{x\in V}M_x$;
+    \item
+    ha valamely $x,y\in V$ mellett $M_x\cap M_y\neq\emptyset$,
+    akkor $M_x=M_y$;
+    \item
+    és minden $x\in V$ mellett $M_x\neq\emptyset$.
+\end{itemize}
+}
+\frame{
+Most azt gondoljuk meg, hogy minden egyes ekvivalencia osztály tekinthető úgy is mint,
+bármelyik elemével való eltoltja az $M$ vektortérnek.
+Speciálisan az is adódik,
+hogy az ekvivalencia osztályok affin\index{affin halmaz} halmazok.
+\begin{proposition}
+	A fenti jelölések mellett $M_x=u+M$ minden $u\in M_x$ mellett.
+	Speciálisan, minden $x\in V$ mellett $M_x=x+M$.
+\end{proposition}
+%\begin{proof}
+%	Megmutatjuk, hogy $M_x\subseteq u+M$.
+%	Legyen $v\in M_x$ tetszőleges.
+%	Ekkor $v\sim x$, $u\sim x$, ezért $v\sim u$.
+%	Ez azt jelenti, hogy $v-u\in M$, amiből már adódik,
+%	hogy $v\in u+M$.
+%
+%	Megfordítva, most igazoljuk, hogy $u+M\subseteq M_x$.
+%	Legyen tehát $v\in u+M$.
+%	Ekkor $v-u\in M$, ergo $v\sim u$.
+%	No de, $u\sim x$ is fel van téve,
+%	emiatt $v\sim x$, azaz $v\in M_x$.
+%\end{proof}
+Most definiálni szeretnénk az ekvivalencia osztályok halmazán összeadás és egy testbeli elemmel való
+szorzás műveletet.
+}
+\section{Műveletek az ekvivalencia osztályok halmazán}
+\frame{
+Az összeadás művelet legyen a korábban definiált Minkowski--összeg.\index{Minkowski-összeg}
+Ez valóban művelet az ekvivalencia osztályokra megszorítva,
+hiszen ha $M_{x_1}$ és $M_{x_2}$ két ekvivalencia osztály,
+akkor
+\[
+	M_{x_1}+M_{x_2}=\left( x_1+M \right)+\left( x_2+M \right)
+	=
+	x_1+x_2+M+M=
+	\left( x_1+x_2 \right)+M
+	=
+	M_{x_1+x_2},\tag{\dag}
+\]
+azaz két ekvivalencia osztály Minkowski--összege is egy ekvivalencia osztály.
+Sőt, az is adódik, hogy
+\emph{
+	egy-egy vektorhoz tartozó ekvivalencia osztályok Minkowski--összege
+	azonos e két vektor összegéhez tartozó ekvivalencia osztállyal.}
+}
+\frame{
+A skalárral való szorzás már nem ilyen egyszerű,
+hiszen $0\cdot M_x=\left\{ 0 \right\}$, de ez utóbbi halmaz általában nem egy ekvivalencia osztály,
+ezért az ekvivalencia osztályok halmazán a skalárral való szorzás nem egy művelet.
+}
+\frame{
+\begin{definition}[ekvivalencia osztály számszorosa]
+	Legyen $\alpha\in\mathbb{F}$ egy szám és $M_{x}$ egy ekvivalencia osztály.
+	Definiálja
+	\[
+		\alpha\ast M_x=
+		\begin{cases}
+			\alpha M_x & \text{, ha }\alpha\neq 0 \\
+			M          & \text{, ha }\alpha=0.
+		\end{cases}\qedhere
+	\]
+\end{definition}
+Egyrészt vegyük észre,
+hogy $\alpha\neq 0$ mellett
+$\alpha M_x=\alpha\left( x+M \right)=\alpha x+\alpha M=\alpha\cdot x+M=M_{\alpha\cdot x}$,
+másrészt azt lássuk,
+hogy az $\alpha=0$ esetben
+$M=0+M=M_0=M_{0\cdot x}$, ami azt jelenti, hogy a fenti definícióra az
+\[
+	\alpha\ast M_x=M_{\alpha\cdot x}\tag{\ddag}
+\]
+azonosság is teljesül minden $x\in V$ vektorra és minden $\alpha\in\mathbb{F}$ számra.
+Kiderült tehát, hogy a most bevezetett $\ast$ skalárral való szorzást alkalmazva
+egy ekvivalencia osztálynak egy számmal való szorzata egy ekvivalencia osztály lesz,
+sőt
+\emph{egy vektorhoz tartozó ekvivalencia osztály $\alpha$ szorosa azonos e vektor $\alpha$-szorosához tartozó
+	ekvivalencia osztállyal}.
+}
+\section{A faktortér definíciója}
+\frame{
+\begin{defprop}
+	Legyen $V$ egy az $\mathbb{F}$ test feletti vektortér,
+	és $M\subseteq V$ egy rögzített altér.
+	Jelölje $\sim$ azt $V$ vektortér elemein értelmezett relációt,
+	amelyre $x\sim y$, akkor és csak akkor, ha $x-y\in M$.
+	Láttuk, hogy ez ekvivalencia reláció.
+	Jelölje
+	\[
+		V/M=\left\{ M_x:x\in V \right\}
+	\]
+	az ekvivalencia osztályok halmazát.
+	Definiáljuk a $V/M$ halmazrendszer elemei mint halmazok közt az összeadás nevű műveletet mint a halmazok 
+	Minkowski--összegét;
+    és a skalárral való szorzást műveletet mint a $\ast$ fent bevezetett szorzást.
+    (Láttuk, hogy az
+	\[
+		M_{x_1}+M_{x_2}=M_{x_1+x_2},
+		\qquad
+		\text{és}
+		\qquad
+		\alpha\ast M_x=M_{\alpha\cdot x}
+	\]
+    azonosságok minden $x_1,x_2,x\in V$ és minden $\alpha\in\mathbb{F}$ mellett fennállnak.)
+	Ekkor az itt bevezetett $(V/M,+,\ast)$ struktúra az $\mathbb{F}$ test feletti vektorteret alkot.
+	Ezt a vektorteret nevezzük a $V$ vektortér $M$ altere szerinti \emph{faktorterének}\index{faktortér}.
+\end{defprop}
+%\begin{proof}
+%	Meggondoltuk már, hogy a Minkowski--összeg és a $\ast$ szorzás eredménye egy ekvivalencia osztály.
+%	Most vegyük sorra a vektortér axiómákat:
+%	Az
+%	\begin{enumerate}
+%		\item[1.] $M_{x_1}+M_{x_{2}}=M_{x_2}+M_{x_1}$;
+%		\item[2.] $\left( M_{x_1}+M_{x_2} \right)+M_{x_3}=
+%			      M_{x_1}+\left( M_{x_2}+M_{x_3} \right)$;
+%	\end{enumerate}
+%	axiómák tetszőleges halmazokra, nem csak ekvivalencia osztályokra is fennállnak.
+%
+%	Az ekvivalencia osztályok közt $M_0=M$ neutrális elem,
+%	hiszen minden $x\in V$ mellett $M_x+M=\left( x+M \right)+M=x+\left( M+M \right)=x+M=M_x$.
+%	\begin{enumerate}
+%		\item[3.] Minden $M_x$ ekvivalencia osztályra $M_x+M=M_x$;
+%		\item[4.] Minden $M_x$ ekvivalencia osztályra $M_x+M_{-x}=M$,\\
+%		      hiszen
+%		      $M_x+M_{-x}=M_{x+\left( -x \right)}=M_0=M$,
+%		      felhasználva a már igazolt $(\dag)$ azonosságot.
+%	\end{enumerate}
+%	A $\ast$ szorzás és az összeadás kapcsolatát leíró aximák ellenőrzéséhez használjuk
+%	$(\dag)$ és $(\ddag)$ azonosságokat:
+%	\begin{enumerate}
+%		\item[5.] $\left( \alpha+\beta \right)\ast M_x=\alpha\ast M_x+\beta\ast M_x$,\\
+%		      hiszen
+%		      $\left( \alpha+\beta \right)\ast M_x
+%			      =
+%			      M_{\left( \alpha+\beta \right)x}
+%			      =
+%			      M_{\alpha x+\beta x}
+%			      =
+%			      M_{\alpha x}+M_{\beta x}
+%			      =
+%			      \alpha\ast M_x+\beta\ast M_x$;
+%		\item[6.] $\alpha\ast\left( M_{x_1}+M_{x_2} \right)
+%			      =
+%			      \alpha\ast M_{x_1}+\alpha\ast M_{x_2}$,\\
+%		      hiszen
+%		      $
+%			      \alpha\ast\left( M_{x_1}+M_{x_2} \right)
+%			      =
+%			      \alpha\ast\left( M_{x_1+x_2} \right)
+%			      =
+%			      M_{\alpha(x_1+x_2)}
+%			      =
+%			      M_{\alpha x_1+\alpha x_2}
+%			      =
+%			      M_{\alpha x_1}+M_{\alpha x_2}
+%			      =
+%			      \alpha\ast M_{x_1}+\alpha\ast M_{x_2}$;
+%		\item[7.] $
+%			      \left( \alpha\beta \right)\ast M_{x}=
+%			      \alpha\ast\left( \beta\ast M_{x} \right)$,\\
+%		      hiszen
+%		      $
+%			      \left( \alpha\beta \right)\ast M_{x}
+%			      =
+%			      M_{\left( \alpha\beta \right)x}
+%			      =
+%			      M_{\alpha\left( \beta x \right)}
+%			      =
+%			      \alpha\ast M_{\beta x}
+%			      =
+%			      \alpha\ast\left( \beta\ast M_x \right)
+%		      $;
+%		\item[8.]
+%		      $
+%			      1\ast M_{x}=M_{x},
+%		      $
+%		      \\hiszen
+%		      $
+%			      1\ast M_{x}=M_{1\cdot x}=M_x.
+%		      $
+%	\end{enumerate}
+%	Ezt kellett belátni.
+%\end{proof}
+}
+\section{Izomorfiatételek}
+\frame{
+Két fontos izomorfiatételt kell megértenünk.
+\begin{enumerate}
+    \item 
+    Az első, hogy ha $M\oplus N=V$, akkor a $V/M$ és az $N$ egymással izomorf vektorterek.
+    \item
+    A második, hogy ha $A\in L\left( V,W \right)$, akkor $V/\ker A$ és $\im A$ is izomorfak egymással.
+\end{enumerate}
+}
+\frame{
+\begin{proposition}
+	Legyen $M$ a $V$ vektortér egy altere.
+	Definiálja $\varphi:V\to V/M$ az $x\mapsto M_x$ függvényt.
+	\begin{enumerate}
+		\item Ekkor $\varphi:V\to V/M$ egy szürjektív lineáris operáció.
+		\item Legyen most $N$ az $M$ egy direkt kiegészítője,\index{direkt kiegészítő}
+		      azaz $M\oplus N=V$.
+		      Definiálja $\Phi$ a $\varphi$ megszorítását az $N$ direkt kiegészítőre.
+		      Ekkor $\Phi:N\to V/M$ egy izomorfizmus.\qedhere
+	\end{enumerate}
+\end{proposition}
+}
+\frame{
+Az állítás második pontját úgy is fogalmazhatjuk,
+hogy az $M$ altér bármely direkt kiegészítője\index{direkt kiegészítő} izomorf a $V/M$ faktortérrel.
+Ezt nevezzük az 1. izomorfiatételnek.
+
+Az állítás legelső következménye,
+hogy bármely direkt kiegészítő izomorf bármely direkt kiegészítővel is.
+
+Feltéve tehát, hogy létezik direkt kiegészítő,
+izomorfiától eltekintve csak egyetlen egy létezik.
+
+De van-e, mindig direkt kiegészítő?
+Véges dimenziós esetben már láttuk az igenlő választ.
+Nem véges dimenziós vektorterekre is igaz az állítás, de itt nem igazoljuk.
+}
+\frame{
+\begin{definition}[co-dimenzió]\index{co-dimenzió}
+	Azt mondjuk, hogy a $V$ vektortér $M$ altere \emph{$k$ co-dimenziós},
+	ha létezik $k$-dimenziós direkt kiegészítője $M$-nek,
+	azaz létezik olyan $N$ altere $V$-nek, amelyre $M\oplus N=V$
+	és $\dim(N)=k$.
+
+	A tényt,
+	hogy az $M$ altérnek létezik $k$-dimenziós direkt kiegészítője
+	$$\codim M=k$$ módon jelöljük.
+\end{definition}
+\begin{proposition}
+	Tegyük fel, hogy $M$ a $V$ vektortér olyan altere,
+	amelynek van véges dimenziós direkt kiegészítője.
+	Ekkor a $V/M$ faktortér is végesen generált, és
+	\[
+		\dim(V/M)
+        =
+		\codim M.
+        \qedhere
+	\]
+\end{proposition}
+}
+\frame{
+Világos, hogy az előző állítás feltétele teljesül, amennyiben $V$ maga is végesen generált.
+Ekkor tehát azt tudjuk, hogy
+\[
+    \dim (V/M)=\dim V-\dim M.
+\]
+}
+\frame{
+Most nézzük a 2. izomorfiatételt.
+\begin{proposition}
+	Legyenek $V,W$ ugyanazon test feletti vektorterek,
+	és $A\in L\left( V,W \right)$ egy lineáris operáció.
+	Ekkor a
+	\(
+	V/\ker A
+	\)
+	faktortér izomorf az $\im A$ vektortérrel.
+\end{proposition}
+}
+\frame{
+\begin{proposition}
+	Legyenek $V,W$ vektorterek,
+	továbbá $A\in L\left( V,W \right)$ egy olyan lineáris operáció,
+	amelyre az $\im A\subseteq W$ végesen generált.
+	Ekkor a $\ker A$ altérnek van végesen generált direkt kiegészítője.
+\end{proposition}
+Mivel $V/\ker{A}$ izomorf a $\ker A$ altér bármely más direkt kiegészítőjével is,
+ezért minden más direkt kiegészítő is izomorf egymással, ezért azonos dimenziósak.
+Azt is láttuk, hogy $V/\ker{A}$ az $\im A$ vektortérrel is izomorf, 
+emiatt a $\ker A$ bármely direkt kiegészítő altere és $\im A$ egymással izomorf vektorterek.
+}
+\frame{
+Meggondoltuk tehát, hogy ha $\im A$ végesen generált, akkor
+\[
+    \dim(\im A)
+    =
+    \codim(\ker A).
+\]
+}
+\frame{
+Ennek két fontos speciális esetét érdemes megfigyelni.
+Az első, amikor $\im A$ azért végesen generált, mert $V$ az;
+a második, amikor $\im A$ azért végesen generált, mert $W$ az.
+
+Az első esetben arra kell hivatkoznunk, hogy egy generátorrendszer szürjektív lineáris képe generátorrendszer marad, a második eset pedig azért igaz, mert egy végesen generált vektortér altere is végesen 
+generált marad.
+}
+\frame{
+Tehát az első speciális eset, ha $V$ végesen generált:
+Ez az úgynevezett Rangdefektustétel:
+\begin{proposition}[Rangdefektustétel]\index{Rangdefektustétel}
+	Legyen $V$ egy véges dimenziós vektortér,
+	és $W$ egy tetszőleges vektortér,
+	továbbá $A\in L\left( V,W \right)$ egy lineáris operáció.
+	Ekkor
+	$\im A$ is véges dimenziós, és
+	\[
+		\dim\left( \ker A \right)+\dim\left( \im A \right)=\dim(V).\qedhere
+	\]
+\end{proposition}
+}
+\frame{
+A második speciális eset egy fontos speciális esete, 
+mikor a $W$ vektortér egydimenziós, ergo egy lineáris funkcionálról van szó.
+\begin{proposition}
+	Ha $A\in L\left( V,\mathbb{F} \right)$ egy nem zérus lineáris funkcionál a $V$ vektortéren,
+	akkor $\ker A$ egy 1 co-dimenziós altere $V$-nek.
+\end{proposition}
+}
+\closingframes{Köszönöm a türelemet}
+\frame{}
+\end{document}
+
