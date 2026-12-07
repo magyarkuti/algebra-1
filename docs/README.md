@@ -119,6 +119,7 @@ tartalmazza az összes információt, de összefoglalom azokat, amelyek szerinte
 * Koordinátázás
 * Végesen generált vektorterek izomorfiája
 * Elemi bázistranszformáció
+* Mátrixok rang-defeketus tétele
 
 1. [Direktösszeg](https://raw.githubusercontent.com/magyarkuti/algebra-1/master/classes/11-Algebra1.pdf)
 * Minkowski-összeg
@@ -132,8 +133,8 @@ tartalmazza az összes információt, de összefoglalom azokat, amelyek szerinte
 * Oekvivalencia osztály
 * Műveletek az ekvivalencia osztályok halmazán
 * A faktortér definíciója
-* 3 izomorfia tétel
-* Rang-defeketus tétel
+* Izomorfia tételek
+* Rang-defektus tétel
 
 1. Mátrixok 
 * Mátrixok vektorterének dimenziója
