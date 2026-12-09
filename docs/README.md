@@ -2,10 +2,10 @@ A Corvinus Egyetem Matematika Tanszéke Lineáris Algebra 1. (ADIN082NMOB) kurzu
 A kurzus közvetlen folytatása: [Lineáris Algebra-2](/algebra-2).
 
 ## Jegyzetek
-A tankönyv: [Puskás Csaba, Dancs István: Vektorterek](http://hunteka.uni-corvinus.hu/record/-/record/BCEKK379187).
+A tankönyv: [Puskás Csaba, Dancs István: Vektorterek](http://hunteka.uni-corvinus.hu/record/-/record/BCEKK379187),
+melyhez [feladatgyűjtemény](https://raw.githubusercontent.com/magyarkuti/algebra-1/master/classes/p_ftgyujt_alg.pdf) is járul.
 A könyvben sok sok minden van, amire nem jut majd időnk. 
-Ezért egy szűkített változat és a gyakorlatokon használt feladatgyűjtemény Puskás tanárúr [honlapjáról](http://web.uni-corvinus.hu/puskas) letölthető.\
-Egy még tovább szűkített jegyzetet én is írok, amely [itt elérhető](/linearalgebra).
+Egy szűkített jegyzetet én is írok, amely [itt](https://unipub.lib.uni-corvinus.hu/13601/) és [itt elérhető](/linearalgebra).
 
 ## Órarend a 2026-27 tanév őszi félévében
     Előadás: Hétfő 8-00-9.30. -- C.X.
@@ -119,7 +119,7 @@ tartalmazza az összes információt, de összefoglalom azokat, amelyek szerinte
 * Koordinátázás
 * Végesen generált vektorterek izomorfiája
 * Elemi bázistranszformáció
-* Mátrixok rang-defeketus tétele
+* Mátrixok rang-defektus tétele
 
 1. [Direktösszeg](https://raw.githubusercontent.com/magyarkuti/algebra-1/master/classes/11-Algebra1.pdf)
 * Minkowski-összeg
@@ -128,6 +128,7 @@ tartalmazza az összes információt, de összefoglalom azokat, amelyek szerinte
 * Direkt összeg értelmes
 * Direkt kiegészítő
 
+<!--
 1. [Faktortér](https://raw.githubusercontent.com/magyarkuti/algebra-1/master/classes/12-Algebra1.pdf)
 * Ekvivalencia reláció
 * Oekvivalencia osztály
@@ -135,7 +136,7 @@ tartalmazza az összes információt, de összefoglalom azokat, amelyek szerinte
 * A faktortér definíciója
 * Izomorfia tételek
 * Rang-defektus tétel
-
+-->
 1. Mátrixok 
 * Mátrixok vektorterének dimenziója
 * Mátrixszorzás
@@ -159,8 +160,10 @@ tartalmazza az összes információt, de összefoglalom azokat, amelyek szerinte
 * Mátrix kétoldali szorzat tétel
 * Regularitás és ekvivalens megfogalmazásai
 * Inverz kiszámítása
-  
+
+<!--
 1. Kvadratikus alakok
 * Kvadratikus alakok és szimmetrikus mátrixok kapcsolata
 * Szimmetrikus mátrixok diádfelbontása eliminációval
 * Kvadratikus alakok osztályozása
+-->
