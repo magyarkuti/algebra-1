@@ -23,6 +23,10 @@ tartalmazza az összes információt, de összefoglalom azokat, amelyek szerinte
    - A vizsgaidőszakban szóbeli vizsga, a szóbeli és az írásbeli vizsga átlagaként kapják a végső jegyet.
    - Az írásbeli dolgozatok pótlására nincs lehetőség.
 
+Az írásbeli vizsgán mindenkinek részt kell vennie! Mivel a NEPTUN nem alkalmas arra, hogy egyszerre írásbeli és szóbeli viszgákat kezeljen, 
+ezért az írásbeli vizsgára nem tudnak regisztrálni, annak ellenére, hogy ott meg kell jelenniük.
+Az írásbeli vizsga: 2026. december 16, 8.00, E01. Érdemes 10 perccel előbb érkezni.
+
 ## Tételjegyzék
 1. [Algebrai struktúrák](https://raw.githubusercontent.com/magyarkuti/algebra-1/master/classes/1-Algebra1.pdf)
   * Félcsoport
