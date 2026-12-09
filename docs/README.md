@@ -28,6 +28,7 @@ Az írásbeli vizsgán mindenkinek részt kell vennie! Mivel a NEPTUN nem alkalm
 ezért az írásbeli vizsgára nem tudnak regisztrálni, annak ellenére, hogy ott meg kell jelenniük. 
     
     A vizsga időpontja és helye: 2026. december 16, 8.00, E01. 
+
 Érdemes 10 perccel korábban érkezni.
 
 ## Tételjegyzék
