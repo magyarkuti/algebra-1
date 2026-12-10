@@ -175,3 +175,5 @@ ezért az írásbeli vizsgára nem tudnak regisztrálni, annak ellenére, hogy o
 * Szimmetrikus mátrixok diádfelbontása eliminációval
 * Kvadratikus alakok osztályozása
 -->
+
+1. [Funkcionálanalízis Praktikum eredmények](https://raw.githubusercontent.com/magyarkuti/algebra-1/master/classes/FunkanalPraktikum.xlsx)
